@@ -1,0 +1,57 @@
+---
+// Register page `phone` (07 §3): the bezel draws itself; S6 drives the tenant page, S7 the role screens.
+// Role screens exist in both languages so the small EN | বাং switch flips them in place (06 S7).
+import { useT, langs } from '../../lib/i18n';
+import { num, money, type Lang } from '../../lib/format';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const v = useT(lang)('home.s6.value');
+const initials = v.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<div class="layer" data-layer="phone" id="Lphone" style="height:100%">
+  <div class="phone" id="phone" data-ml-on={lang}>
+    <svg class="bezel" viewBox="0 0 280 572" aria-hidden="true"><rect id="phRect" x="1.5" y="1.5" width="277" height="569" rx="42" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg>
+    <div class="scr">
+      <div class="ml-sw" role="group" aria-label={t('home.s7.screenLang')}><button type="button" data-ml-btn="en" lang="en" aria-pressed={String(lang === 'en')}>EN</button><button type="button" data-ml-btn="bn" lang="bn" aria-pressed={String(lang === 'bn')}>বাং</button></div>
+      <div class="scrv" data-v="site">
+        <div class="bar" id="phBar">sunrise-academic-care.coachinghub.com</div>
+        <div class="ph-logo" id="phLogo">{initials}</div>
+        <h3 class="ph-name" id="phName" lang="en">{v}</h3>
+        <p class="ph-desc">{t('demo.phone.desc')}</p>
+        <div class="ph-btns"><span>{t('demo.phone.inquiry')}</span><span>{t('demo.phone.signin')}</span></div>
+        <div class="ph-h">{t('demo.phone.courses')}</div>
+        <div class="mini"><b>{t('demo.phone.c1')}</b>{t('demo.phone.c1t')}</div>
+        <div class="mini"><b>{t('demo.phone.c2')}</b>{t('demo.phone.c2t')}</div>
+      </div>
+      {(['owner', 'teacher', 'student'] as const).map((r) => (
+        <div class="scrv" data-v={r}>
+          {langs.map((l) => {
+            const u = useT(l);
+            const p = (k: string) => u(`demo.phone.${r}.${k}`);
+            return (
+              <div data-ml={l} lang={l}>
+                <div class="sv-hi">{p('hi')}</div>
+                <div class="sv-t">{p('title')}</div>
+                {r === 'owner' && <>
+                  <div class="mini"><span class="k">{p('absent')}</span><div class="kpi">{p('absentV')}</div></div>
+                  <div class="mini"><span class="k">{p('came')}</span><div class="kpi">{money(l, 124000)}</div></div>
+                  <div class="mini"><span class="k">{p('dues')}</span><div class="kpi"><mark class="hl">{num(l, 12)}</mark></div></div>
+                </>}
+                {r === 'teacher' && <>
+                  <div class="mini"><b>{p('c1')}</b>{p('c1m')}<div class="go">{p('take')}</div></div>
+                  <div class="mini"><b>{p('c2')}</b>{p('c2m')}<div class="go">{p('take')}</div></div>
+                </>}
+                {r === 'student' && <>
+                  <div class="mini"><b>{p('when')}</b>{p('where')}</div>
+                  <div class="mini"><span class="k">{p('att')}</span><div class="kpi">{p('attV')}</div></div>
+                  <div class="mini dark"><span class="k">{p('exam')}</span><div class="kpi hlc">A+</div></div>
+                </>}
+                <p class="ex">{p('ex')}</p>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

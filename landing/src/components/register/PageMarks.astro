@@ -1,0 +1,30 @@
+---
+// Register page `exam` (07 §3): the marks grid. Arrow keys and Enter move; values over the max are flagged.
+import { useT, get } from '../../lib/i18n';
+import { digits, num, type Lang } from '../../lib/format';
+import { marks, marksMax } from '../../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const cols: string[] = get(lang, 'demo.exam.cols');
+const short: string[] = get(lang, 'demo.exam.short');
+const entered = marks.reduce((n, r) => n + r.m.filter((v) => v !== '').length, 0);
+---
+<div class="layer" data-layer="exam" id="Lexam">
+  <div class="sheet cardbg"></div><div class="shade"></div>
+  <div class="lc">
+    <div style="font-size:0.75rem;color:var(--muted)">{t('demo.org')}</div>
+    <div class="a-title">{t('demo.exam.title')}</div>
+    <div class="a-meta" style="margin-bottom:16px">{t('demo.exam.meta')}</div>
+    <div class="mg" id="mg" role="grid" aria-label={t('demo.exam.grid')}>
+      <div class="mg-h" role="row"><span role="columnheader">{t('demo.exam.student')}</span>{short.map((s) => <span role="columnheader">{s}</span>)}<span role="columnheader">{t('demo.exam.total')}</span></div>
+      {marks.map((r, i) => (
+        <div class="mg-r" role="row">
+          <span role="rowheader">{r[lang]}</span>
+          {r.m.map((v, c) => <span role="gridcell"><input inputmode="numeric" autocomplete="off" aria-label={t('demo.exam.cell', { name: r[lang], col: cols[c], max: num(lang, marksMax[c]) })} data-r={i} data-c={c} value={v === '' ? '' : digits(lang, v)} /></span>)}
+          <span class="t" role="gridcell" data-tot={i}>{r.m.every((v) => v !== '') ? num(lang, (r.m as number[]).reduce((a, b) => a + b, 0)) : ''}</span>
+        </div>
+      ))}
+    </div>
+    <div class="mg-f"><span id="mgCount">{t('demo.exam.entered', { n: num(lang, entered) })}</span><span id="mgErr" class="err" aria-live="polite"></span></div>
+  </div>
+</div>

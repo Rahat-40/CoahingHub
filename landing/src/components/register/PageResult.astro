@@ -1,0 +1,26 @@
+---
+// Register page `result` (07 §3): marksheet with a red-pen A+ over the dark result card.
+import { useT, get } from '../../lib/i18n';
+import type { Lang } from '../../lib/format';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const rows: string[][] = get(lang, 'demo.result.rows');
+---
+<div class="layer" data-layer="result" id="Lresult">
+  <div class="sheet paper"></div><div class="shade"></div>
+  <div class="inv" id="resInv"></div>
+  <div class="lc stack">
+    <div class="hw res-hw" aria-hidden="true">
+      <div class="t1">{t('demo.result.hwTitle')}</div>
+      <div class="rows-hw"><Fragment set:html={t('demo.result.hwRows')} /><br /><span class="red">{t('demo.result.hwTotal')}</span></div>
+      <div class="red big">A+</div>
+    </div>
+    <div class="pr res-pr">
+      <div class="k">{t('demo.result.title')}</div>
+      <div class="who">{t('demo.result.who')}</div>
+      <div class="gl"><span class="grade">A+</span><span>{t('demo.result.score')}</span></div>
+      {rows.map(([k, v]) => <div class="rrow"><span>{k}</span><span>{v}</span></div>)}
+      <div class="pub">{t('demo.result.published')}</div>
+    </div>
+  </div>
+</div>

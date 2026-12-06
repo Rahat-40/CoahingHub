@@ -1,0 +1,28 @@
+---
+// Register page `fee` (07 §3): carbon receipt slip over the receipt card.
+import { useT } from '../../lib/i18n';
+import { num, type Lang } from '../../lib/format';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<div class="layer" data-layer="fee" id="Lfee">
+  <div class="sheet cardbg"></div>
+  <div class="sheet paper carbon"></div>
+  <div class="lc stack" style="align-content:start">
+    <div class="hw" aria-hidden="true" style="padding:6px 0 0 40px;font-size:1.625rem;line-height:36px">
+      <div class="slipno">{t('demo.fee.slipNo')}</div>
+      <Fragment set:html={t('demo.fee.hw')} />
+    </div>
+    <svg class="stampc hw" viewBox="0 0 120 120" aria-hidden="true"><circle id="stampC" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="4" opacity=".75" /><circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6" /><text x="60" y="67" text-anchor="middle" font-family={lang === 'bn' ? 'Noto Sans Bengali Variable' : 'Inter Variable'} font-weight="800" font-size={lang === 'bn' ? 17 : 24} fill="currentColor" opacity=".75">{t('demo.fee.stamp')}</text></svg>
+    <div class="pr" style="padding:4px 2px">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.75rem"><b>{t('demo.org')}</b><span class="small" style="font-size:0.75rem">{t('demo.fee.date')}</span></div>
+      <div class="small" style="margin-top:14px">{t('demo.fee.no')}</div>
+      <div class="r-amt" aria-live="polite"><span>{lang === 'bn' ? '৳' : 'BDT '}</span><span id="rAmt">{num(lang, 2000)}</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--t-small);margin-top:6px"><span id="rWho">{t('demo.fee.who')}</span><span class="saved" style="padding:3px 10px">{t('demo.fee.paid')}</span></div>
+      <dl class="kv"><dt>{t('demo.fee.method')}</dt><dd id="rMethod">{t('demo.fee.methodVal', { method: t('home.s3.methods.bkash') })}</dd><dt id="rTrxK">{t('demo.fee.trx')}</dt><dd id="rTrx">8JX4K2PQ</dd><dt>{t('demo.fee.for')}</dt><dd>{t('demo.fee.forVal')}</dd><dt>{t('demo.fee.balance')}</dt><dd><b>{lang === 'bn' ? '৳০' : 'BDT 0'}</b></dd></dl>
+      <div class="perf"></div>
+      <p class="note r-note" aria-hidden="true">{t('demo.fee.note')}</p>
+    </div>
+  </div>
+  <div class="shade"></div>
+</div>

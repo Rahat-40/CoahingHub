@@ -1,0 +1,49 @@
+---
+// Register page `att` (07 §3): khata page (paper, aria-hidden) over the live attendance card.
+// `ids` only on the one instance the home script drives; About reuses it as a still (`only`).
+import { useT } from '../../lib/i18n';
+import { num, type Lang } from '../../lib/format';
+import { students, attendanceBase } from '../../content/site';
+const { lang, ids = true, only } = Astro.props as { lang: Lang; ids?: boolean; only?: 'paper' | 'card' };
+const t = useT(lang);
+const MARK: Record<string, string> = { P: 'M6 16 l7 7 l14 -16', A: 'M8 6 l20 20 M28 6 l-20 20', L: 'M14 4 q-3 14 -2 22 q6 -2 14 -1', E: 'M8 16 h20' };
+const c: Record<string, number> = { ...attendanceBase };
+students.forEach((s) => c[s.s]++);
+const id = (v: string) => (ids ? v : undefined);
+---
+<div class="layer" data-layer="att" id={id('Latt')} data-only={only}>
+  <div class="sheet cardbg"></div>
+  <div class="sheet paper"></div>
+  <div class="lc">
+    <div class="stack">
+      <div class="hw hwhead" aria-hidden="true">{t('demo.att.hwHead')}</div>
+      <div class="pr">
+        <div class="a-top"><span>{t('demo.org')}</span><span class="saved"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path id={id('savedTick')} d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg><span id={id('savedT')} aria-live="polite">{t('demo.att.saved')}</span></span></div>
+        <div class="a-title">{t('demo.att.title')}</div>
+        <div class="a-meta">{t('demo.att.meta')}</div>
+        <div class="tiles" aria-live="polite">
+          <div class="tile t-p"><b><span data-cnt="P">{num(lang, c.P)}</span></b><small>{t('demo.att.P')}</small></div>
+          <div class="tile t-a"><b><span data-cnt="A">{num(lang, c.A)}</span></b><small>{t('demo.att.A')}</small></div>
+          <div class="tile t-l"><b><span data-cnt="L">{num(lang, c.L)}</span></b><small>{t('demo.att.L')}</small></div>
+        </div>
+      </div>
+    </div>
+    <ol class="rows" id={id('rows')}>
+      {students.map((st) => {
+        const n = st[lang];
+        return (
+          <li class="row" data-s={st.s} data-s0={st.s}>
+            <span class="hw" aria-hidden="true">{n}</span>
+            <svg class="mk" viewBox="0 0 36 30" aria-hidden="true"><path d={MARK[st.s]} style={`stroke:var(${st.s === 'A' ? '--red-pen' : '--pen'})`} /></svg>
+            <span class="nm pr">{st.s === 'A' ? <mark class="hl">{n}</mark> : n}</span>
+            <span class="seg pr" role="group" aria-label={t('demo.att.group', { name: n })}>
+              {['P', 'A', 'L', 'E'].map((k) => <button type="button" data-k={k} aria-label={t(`demo.att.${k}`)} aria-pressed={String(k === st.s)} tabindex={ids ? undefined : -1}>{t(`demo.att.keys.${k}`)}</button>)}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="demo-n pr"><span id={id('attMsg')} aria-live="polite">{t('demo.att.sample')}</span><span class="btns"><button type="button" class="chip pr-btn" id={id('attSubmit')} tabindex={ids ? undefined : -1}>{t('demo.att.submit')}</button><button type="button" class="chip" id={id('reset')} tabindex={ids ? undefined : -1}>{t('demo.att.reset')}</button></span></div>
+  </div>
+  <div class="shade"></div>
+</div>
