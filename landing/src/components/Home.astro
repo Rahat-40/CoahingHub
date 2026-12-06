@@ -1,0 +1,186 @@
+---
+// Home: one month at a coaching center (06 §5) with the register story (07).
+import '../styles/home.css';
+import Btn from './Btn.astro';
+import FeeChart from './FeeChart.astro';
+import PageAttendance from './register/PageAttendance.astro';
+import PageReceipt from './register/PageReceipt.astro';
+import PageMarks from './register/PageMarks.astro';
+import PageResult from './register/PageResult.astro';
+import PagePhone from './register/PagePhone.astro';
+import { useT, get, rich, path, swapPath } from '../lib/i18n';
+import { money, num, type Lang } from '../lib/format';
+import { links } from '../config';
+import { dues, reservedSlugs, students } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const h = (k: string, v?: Record<string, string | number>) => rich(t(k, v));
+const faq: { q: string; a: string }[] = get(lang, 'home.s10.items');
+const otherHref = swapPath(lang, Astro.url.pathname);
+const strings = {
+  lang,
+  att: get(lang, 'demo.att'),
+  s3: get(lang, 'home.s3'),
+  fee: get(lang, 'demo.fee'),
+  exam: get(lang, 'demo.exam'),
+  s6: get(lang, 'home.s6'),
+  s7: get(lang, 'home.s7'),
+  leaf: get(lang, 'home.leaf'),
+  notes: get(lang, 'home.notes'),
+  reserved: reservedSlugs,
+  signup: links.signup,
+};
+const methods = ['cash', 'bkash', 'nagad', 'rocket'];
+---
+<script type="application/json" id="homeT" set:html={JSON.stringify(strings)} />
+<section class="month" id="top" aria-label={t('home.region')}>
+  <div class="wrap mgrid">
+    <div class="chapters">
+      <div class="ch hero">
+        <h1 id="h1">{t('home.hero.h1')}</h1>
+        <div class="sub">{t('home.hero.sub').split(/(?<=[.।]) /).map((x) => <p>{x}</p>)}</div>
+        <div class="ctas"><Btn href={links.signup}>{t('home.hero.cta')}</Btn><Btn href="#att" kind="s">{t('home.hero.walk')}</Btn></div>
+        <p class="small" set:html={h('home.hero.micro')} />
+        <a class="link langlink" href={otherHref} lang={lang === 'en' ? 'bn' : 'en'} data-lang={lang === 'en' ? 'bn' : 'en'}>{t('home.hero.langLink')}</a>
+      </div>
+
+      <div class="ch" id="att" data-ch="att" data-leaf={t('home.leaf.att')}>
+        <h2>{t('home.s2.h2')}</h2>
+        <p class="body" data-reveal>{t('home.s2.body')}</p>
+        <span class="note" aria-hidden="true" data-reveal>{t('home.notes.att')}</span>
+        <div class="slot" data-slot="att"><PageAttendance lang={lang} /></div>
+      </div>
+
+      <div class="ch" id="fees" data-ch="fee" data-leaf={t('home.leaf.fee')}>
+        <h2>{t('home.s3.h2')}</h2>
+        <p class="body" data-reveal>{t('home.s3.body')}</p>
+        <div class="dues" id="dues" role="list" aria-label={t('home.s3.listLabel')} data-reveal>
+          {dues.map((d) => {
+            const n = d[lang];
+            const amt = money(lang, d.amount);
+            return (
+              <div class="due" role="listitem" data-n={n} data-a={d.amount} data-b={t(`home.s3.batches.${d.batch}`)}>
+                <div><div class="who">{n}</div><div class="meta">{t('home.s3.since', { batch: t(`home.s3.batches.${d.batch}`), month: t(`home.s3.months.${d.since}`) })}</div></div>
+                <div class="amt">{d.hl ? <mark class="hl" data-hl>{amt}</mark> : amt}</div>
+                <div class="acts"><button type="button" class="chip pr-btn" data-rec>{t('home.s3.record')}</button><button type="button" class="chip" data-copy>{t('home.s3.copy')}</button></div>
+              </div>
+            );
+          })}
+        </div>
+        <template id="payTpl">
+          <form class="payf" novalidate>
+            <label>{t('home.s3.amount')}<input type="text" inputmode="numeric" name="amt" autocomplete="off" /></label>
+            <fieldset><legend>{t('home.s3.method')}</legend>
+              {methods.map((m, i) => <label><input type="radio" name="m" value={m} checked={i === 1} />{t(`home.s3.methods.${m}`)}</label>)}
+            </fieldset>
+            <p class="err" aria-live="polite"></p>
+            <div class="row-b"><button type="submit" class="chip pr-btn">{t('home.s3.save')}</button><button type="button" class="chip" data-cancel>{t('home.s3.cancel')}</button></div>
+          </form>
+        </template>
+        <p class="small" style="margin-top:8px" id="dueMsg" aria-live="polite">{t('home.s3.sample')}</p>
+        <p class="honest" data-reveal><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9" /><path d="M12 8v.01M11 12h1v5h1" /></svg>{t('home.s3.honest')}</p>
+        <div class="slot" data-slot="fee"><PageReceipt lang={lang} /></div>
+      </div>
+
+      <div class="ch" id="exam" data-ch="exam" data-leaf={t('home.leaf.exam')}>
+        <h2>{t('home.s4.h2')}</h2>
+        <p class="body" data-reveal>{t('home.s4.body')}</p>
+        <span class="note" aria-hidden="true" data-reveal>{t('home.notes.exam')}</span>
+        <div class="slot" data-slot="exam"><PageMarks lang={lang} /></div>
+      </div>
+
+      <div class="ch" id="result" data-ch="result" data-leaf={t('home.leaf.result')}>
+        <h2>{t('home.s5.h2')}</h2>
+        <p class="body" data-reveal>{t('home.s5.body')}</p>
+        <div class="slot" data-slot="result"><PageResult lang={lang} /></div>
+      </div>
+
+      <div class="ch" id="addr" data-ch="addr" data-leaf={t('home.leaf.addr')}>
+        <h2>{t('home.s6.h2')}</h2>
+        <p class="body" data-reveal>{t('home.s6.body')}</p>
+        <form class="try" id="tryF" data-reveal>
+          <label for="tryI">{t('home.s6.label')}</label>
+          <input id="tryI" autocomplete="organization" value={t('home.s6.value')} lang="en" />
+          <div class="addr" aria-live="polite" lang="en"><mark class="hl" id="slugOut" data-hl style="white-space:nowrap">sunrise-academic-care</mark><span class="dom">.coachinghub.com</span></div>
+          <p class="small" id="tryNote">{t('home.s6.note')}</p>
+          <div><Btn href={`${links.signup}?name=${encodeURIComponent(t('home.s6.value'))}`} id="takeA" style="margin-top:8px">{t('home.s6.cta')}</Btn></div>
+        </form>
+        <div class="slot" data-slot="addr"></div>
+      </div>
+
+      <div class="ch" id="roles" data-ch="roles" data-leaf={t('home.leaf.roles')}>
+        <h2>{t('home.s7.h2')}</h2>
+        <div class="tabs" role="tablist" aria-label={t('home.s7.tabs')} id="tabs" data-reveal>
+          {(['owner', 'teacher', 'student'] as const).map((r, i) => <button type="button" role="tab" aria-selected={String(i === 0)} data-r={r} id={`t-${r}`} aria-controls="tp" tabindex={i === 0 ? 0 : -1}>{t(`home.s7.${r}Tab`)}</button>)}
+        </div>
+        <p class="tabp" role="tabpanel" id="tp" aria-labelledby="t-owner" tabindex="0" data-reveal>{t('home.s7.owner')}</p>
+        <div class="slot" data-slot="roles"><PagePhone lang={lang} /></div>
+      </div>
+    </div>
+
+    <div class="rail" role="region" aria-label={t('home.register')}>
+      <div class="rail-in">
+        <div class="leaf" aria-hidden="true"><div class="leaf-in" id="leaf"><span id="leafT">{t('home.leaf.month')}</span></div></div>
+        <div class="box" id="box"></div>
+        <p class="note" id="railNote" aria-hidden="true" style="min-height:26px">{t('home.notes.last')}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="letter" aria-labelledby="letH">
+  <div class="wrap">
+    <h2 id="letH">{t('home.s8.h2')}</h2>
+    <div class="letter" id="letterSheet">
+      <p>{t('home.s8.greeting')}</p>
+      <p class="lp" set:html={h('home.s8.p1')} />
+      <p class="lp" set:html={h('home.s8.p2')} />
+      <p class="lp" set:html={h('home.s8.p3')} />
+      <p class="lp last" set:html={h('home.s8.p4')} />
+      <svg class="sig" viewBox="0 0 220 70" role="img" aria-label={t('home.s8.sig')}><path id="sigP" d="M8 48 C 22 20, 34 18, 30 44 C 28 58, 44 30, 56 34 C 66 38, 58 54, 70 50 C 84 46, 92 22, 100 26 C 108 30, 96 56, 112 52 C 128 48, 132 34, 146 36 C 158 38, 150 50, 164 46 C 178 42, 196 30, 212 28" /></svg>
+      <p class="sign" set:html={h('home.s8.sign')} />
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fee-chart" aria-labelledby="feeH" style="padding-top:20px">
+  <div class="wrap">
+    <h2 id="feeH">{t('home.s9.h2')}</h2>
+    <p class="lead-s" data-reveal>{t('home.s9.intro')}</p>
+    <FeeChart lang={lang} />
+    <div class="fee-cta"><Btn href={links.signup}>{t('home.hero.cta')}</Btn><a class="link" href={path(lang, '/pricing/')}>{t('home.s9.more')}</a></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faqH" style="padding-top:20px">
+  <div class="wrap">
+    <h2 id="faqH">{t('home.s10.h2')}</h2>
+    <div class="faq">
+      {faq.map((f) => <details><summary>{f.q}</summary><p set:html={rich(f.a)} /></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="close" id="close" aria-labelledby="closeH">
+  <div class="cstage">
+    <div class="book">
+      <div class="bpage" aria-hidden="true"><div class="hw">{t('demo.att.title')}<br />{students.slice(0, 4).map((s) => <>{s[lang]} ✓<br /></>)}</div><div class="bshade" id="bshade"></div></div>
+      <div class="cover" id="cover">
+        <div class="face back" aria-hidden="true"></div>
+        <div class="face front">
+          <svg width="56" height="56" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill:var(--primary-press)" /><rect x="8" y="8" width="12" height="2" rx="1" style="fill:var(--paper)" /><rect x="8" y="13" width="12" height="2" rx="1" style="fill:var(--paper)" /><path d="M8.5 19.2l2.2 2.1 4.6-4.6" style="stroke:var(--paper)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="cta-in">
+            <h2 id="closeH">{t('home.s11.h2')}</h2>
+            <p>{t('home.s11.body')}</p>
+            <div class="row-c"><Btn href={links.signup} kind="s" arrow>{t('home.s11.cta')}</Btn><a class="plain" href={links.findWorkspace}>{t('home.s11.link')}</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .lead-s { font-size: var(--t-lead); color: var(--ink-2); margin-top: 18px; }
+  .fee-cta { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: center; margin-top: 32px; }
+</style>
+<script>import '../scripts/home';</script>

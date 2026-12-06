@@ -1,0 +1,39 @@
+---
+import Mark from './Mark.astro';
+import { useT, path, rich, swapPath } from '../lib/i18n';
+import { links } from '../config';
+import { contact } from '../content/site';
+import type { Lang } from '../lib/format';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const here = Astro.url.pathname;
+const otherHref = lang === 'en' ? swapPath('en', here) : swapPath('bn', here);
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="first">
+      <span style="display:flex;align-items:center;gap:10px"><Mark size={24} /> <span>{t('footer.line')}</span></span>
+      {lang === 'en'
+        ? <a href={otherHref} lang="bn" hreflang="bn" data-lang="bn">বাংলায় পড়ুন</a>
+        : <a href={otherHref} lang="en" hreflang="en" data-lang="en">Read in English</a>}
+    </div>
+    <div>
+      <h2>{t('footer.product')}</h2>
+      <ul><li><a href={path(lang, '/features/')}>{t('nav.features')}</a></li><li><a href={path(lang, '/pricing/')}>{t('nav.fees')}</a></li><li><a href={links.signup}>{t('nav.open')}</a></li><li><a href={links.findWorkspace}>{t('nav.find')}</a></li></ul>
+    </div>
+    <div>
+      <h2>{t('footer.company')}</h2>
+      <ul><li><a href={path(lang, '/about/')}>{t('nav.about')}</a></li><li><a href={path(lang, '/contact/')}>{t('nav.contact')}</a></li></ul>
+    </div>
+    <div>
+      <h2>{t('footer.legal')}</h2>
+      <ul><li><a href={path(lang, '/privacy/')}>{t('footer.privacy')}</a></li><li><a href={path(lang, '/terms/')}>{t('footer.terms')}</a></li></ul>
+    </div>
+    <div>
+      <h2>{t('footer.reach')}</h2>
+      <ul><li set:html={rich(contact.email)} /><li set:html={rich(contact.phone)} /></ul>
+    </div>
+    <p class="first">© {lang === 'bn' ? new Intl.NumberFormat('bn-BD', { useGrouping: false }).format(year) : year} {t('footer.rights')}</p>
+  </div>
+</footer>

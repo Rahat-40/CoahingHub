@@ -1,0 +1,5 @@
+---
+// Primary (green pill) or secondary (outline pill, highlighter flood). Arrow only on primary CTAs.
+const { href, kind = 'p', arrow = kind === 'p', id, class: cls = '', ...rest } = Astro.props;
+---
+<a class={`btn btn-${kind} ${cls}`} href={href} id={id} {...rest}><span><slot /></span>{arrow && <span class="arr" aria-hidden="true">›</span>}</a>
