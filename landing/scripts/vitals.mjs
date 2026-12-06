@@ -1,4 +1,4 @@
-// Rough CLS and LCP element check on the production preview (unthrottled Chromium; not a Lighthouse run).
+
 import { chromium } from '@playwright/test';
 const b = await chromium.launch();
 for (const [url, w] of [['/', 1440], ['/', 390], ['/bn/', 390], ['/bn/', 1440]]) {

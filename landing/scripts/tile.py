@@ -1,4 +1,4 @@
-# QA helper: lay a tall full-page screenshot out as side-by-side columns so it can be viewed at once.
+
 import sys
 from PIL import Image
 src, out, ch = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1800

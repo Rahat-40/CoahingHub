@@ -1,5 +1,4 @@
-// QA screenshots of the production preview (replaces agent-browser): every page at 390 and 1440, EN and BN,
-// plus the register story at fixed scroll steps (1440) and the reduced-motion home. Output: shots/
+
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 const base = process.argv[2] || 'http://127.0.0.1:4400';

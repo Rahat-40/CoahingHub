@@ -1,5 +1,4 @@
-// Fails when a key exists in one language file and not the other (06 §7).
-// BN drafts ([BN-REVIEW]) warn; with STRICT=1 or STRICT_I18N=1 they fail.
+
 import { readFileSync } from 'node:fs';
 
 const load = (l) => JSON.parse(readFileSync(new URL(`../src/i18n/${l}.json`, import.meta.url), 'utf8'));

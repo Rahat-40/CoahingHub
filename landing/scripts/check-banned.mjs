@@ -1,4 +1,4 @@
-// Banned-pattern grep (09 §3 step 4, 12-HUMAN-COPY §3): the mechanical tells only.
+
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

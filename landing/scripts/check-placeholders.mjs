@@ -1,5 +1,4 @@
-// Lists every [PLACEHOLDER] and `placeholder: true` entry (06 §9).
-// With STRICT=1 (npm run build:release) it fails while any remain, unless ALLOW_PLACEHOLDERS=1.
+
 import { readFileSync } from 'node:fs';
 
 const files = ['src/i18n/en.json', 'src/i18n/bn.json', 'src/content/site.ts'];
