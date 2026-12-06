@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useT, path, swapPath } from '../lib/i18n';
+import { RELEASE } from '../config';
+import type { Lang } from '../lib/format';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import anekUrl from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import anekBnUrl from '@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2?url';
+import notoBnUrl from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url';
+
+interface Props { lang: Lang; page: string; current?: string; noindex?: boolean }
+const { lang, page, current, noindex = false } = Astro.props;
+const t = useT(lang);
+const title = t(`meta.${page}.title`);
+const desc = t(`meta.${page}.desc`);
+const site = Astro.site!;
+const here = Astro.url.pathname;
+const enPath = lang === 'en' ? here : swapPath('bn', here);
+const bnPath = lang === 'bn' ? here : swapPath('en', here);
+const abs = (p: string) => new URL(p, site).href;
+const og = abs(`/og/${page}-${lang}.png`);
+const fonts = lang === 'bn' ? [anekBnUrl, notoBnUrl] : [anekUrl, interUrl];
+const ld = page === 'home' ? [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'CoachingHub', url: abs('/'), logo: abs('/favicon.svg') },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CoachingHub', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: ['en', 'bn'], url: abs('/') },
+] : null;
+---
+<!doctype html>
+<html lang={lang} class={RELEASE ? 'release' : undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={abs(here)} />
+  {!noindex && page !== 'notFound' && <>
+    <link rel="alternate" hreflang="en" href={abs(enPath)} />
+    <link rel="alternate" hreflang="bn" href={abs(bnPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+  </>}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={abs(here)} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+  {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  <!-- Motion mode (.m) only without reduced motion or Save-Data; dropped after 4.5s if the motion module never starts (07 §6). -->
+  <script is:inline>
+    (function () {
+      var H = document.documentElement, c = navigator.connection, slow = !!(c && (c.saveData || /2g|3g/.test(c.effectiveType || '')));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !slow) {
+        H.classList.add('m');
+        setTimeout(function () { if (!window.__motion) H.classList.remove('m'); }, 4500);
+        try { if (sessionStorage.getItem('ch_turn')) { H.classList.add('turning'); setTimeout(function () { H.classList.remove('turning'); }, 2500); } } catch (e) {}
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="mline" id="mline" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">{t('nav.skip')}</a>
+  <Header lang={lang} current={current} />
+  <div class="turn" id="turn" aria-hidden="true"><p id="turnT"></p></div>
+  <script is:inline>try { var s = sessionStorage.getItem('ch_turn'); if (s) { var j = JSON.parse(s); var p = document.getElementById('turnT'); p.textContent = j.t; p.lang = j.l; } } catch (e) {}</script>
+  {lang === 'en' && (
+    <div class="langbar" id="langbar" hidden lang="bn">
+      <div class="wrap"><span>{t('nav.langBar')} <a class="link" href={bnPath} data-lang="bn">{t('nav.langBarLink')}</a></span><button type="button" id="langbarX" aria-label={t('nav.langBarClose')} ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    </div>
+  )}
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+  <script>import '../scripts/site';</script>
+</body>
+</html>
