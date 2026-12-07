@@ -1,0 +1,50 @@
+---
+// Features (06 §6.1): the khata's contents page. One row per module; "Show me" opens a live mini screen inline.
+import Btn from '../components/Btn.astro';
+import { useT, get } from '../lib/i18n';
+import type { Lang } from '../lib/format';
+import { features } from '../content/site';
+import { links } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<div class="page">
+  <div class="wrap">
+    <h1>{t('features.h1')}</h1>
+    <p class="lead">{t('features.intro')}</p>
+    <ol class="idx">
+      {features.map((id) => {
+        const it = get(lang, `features.items.${id}`);
+        return (
+          <li><details>
+            <summary><span class="fn">{it.name}</span><span class="fl">{it.line}</span><span class="show">{t('features.show')}</span></summary>
+            <div class="scr-mini">
+              {it.screen.map(([k, v]: string[]) => <div class="mini-row"><b>{k}</b><span>{v}</span></div>)}
+              <p class="small">{t('features.example')}</p>
+            </div>
+          </details></li>
+        );
+      })}
+    </ol>
+    <div class="end" data-reveal><p>{t('features.ctaLine')}</p><Btn href={links.signup}>{t('nav.open')}</Btn></div>
+  </div>
+</div>
+<style>
+  .idx { list-style: none; padding: 0; margin: 40px 0 0; max-width: 900px; border-top: 2px solid var(--ink); }
+  .idx li { border-bottom: 1px solid var(--rule-blue); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 0; align-items: center; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  .fn { font-family: var(--ff-display); font-stretch: 108%; font-weight: 600; font-size: var(--t-h3); letter-spacing: var(--tracking-h3); line-height: 1.2; }
+  :global(:lang(bn)) .fn { font-family: var(--ff-display-bn); letter-spacing: 0; font-stretch: normal; }
+  .fl { grid-column: 1; color: var(--ink-2); max-width: var(--measure); }
+  .show { grid-column: 2; grid-row: 1 / span 2; font-size: var(--t-small); font-weight: 600; padding: 0 16px; min-height: 40px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap; }
+  details[open] .show { background: var(--primary-soft); color: var(--primary-soft-ink); box-shadow: none; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+  .scr-mini { max-width: 420px; margin: 0 0 22px; padding: 14px; background: var(--surface-sunken); border-radius: var(--r-lg); }
+  .mini-row { background: var(--surface); border-radius: var(--r-md); box-shadow: var(--sh-card); padding: 10px 12px; margin-bottom: 8px; display: grid; font-size: var(--t-small); }
+  .mini-row span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .end { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  .end p { font-size: var(--t-lead); color: var(--ink-2); }
+  @media (max-width: 600px) { .show { grid-column: 1; grid-row: auto; justify-self: start; } }
+</style>

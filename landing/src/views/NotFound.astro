@@ -1,0 +1,23 @@
+---
+// 404 (06 §6.6): a ruled page with the three ways back.
+import { useT, path } from '../lib/i18n';
+import type { Lang } from '../lib/format';
+import { links } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<div class="page">
+  <div class="wrap">
+    <h1>{t('notFound.h1')}</h1>
+    <p class="lead">{t('notFound.body')}</p>
+    <ul class="back">
+      <li><a class="link" href={path(lang, '/')}>{t('notFound.home')}</a></li>
+      <li><a class="link" href={path(lang, '/features/')}>{t('nav.features')}</a></li>
+      <li><a class="link" href={links.findWorkspace}>{t('nav.find')}</a></li>
+    </ul>
+  </div>
+</div>
+<style>
+  .back { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; font-size: var(--t-lead); }
+  .back a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

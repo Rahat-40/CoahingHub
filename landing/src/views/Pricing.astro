@@ -1,0 +1,29 @@
+---
+// Fees (06 §6.2): the full fee chart and billing notes in plain words.
+import Btn from '../components/Btn.astro';
+import FeeChart from '../components/FeeChart.astro';
+import { useT, get, rich } from '../lib/i18n';
+import type { Lang } from '../lib/format';
+import { links } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const qs: { q: string; a: string }[] = get(lang, 'pricing.q');
+---
+<div class="page">
+  <div class="wrap">
+    <h1>{t('pricing.h1')}</h1>
+    <p class="lead">{t('pricing.intro')}</p>
+    <FeeChart lang={lang} />
+    <div class="cta-row"><Btn href={links.signup}>{t('nav.open')}</Btn></div>
+    <div class="prose">
+      <h2>{t('pricing.activeH')}</h2><p data-reveal>{t('pricing.active')}</p>
+      <h2>{t('pricing.limitsH')}</h2><p data-reveal set:html={rich(t('pricing.limits'))} />
+      <h2>{t('pricing.payH')}</h2><p data-reveal>{t('pricing.pay')}</p>
+      <h2>{t('pricing.qH')}</h2>
+      <div class="faq">{qs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </div>
+</div>
+<style>
+  .cta-row { display: flex; justify-content: center; margin-top: 32px; }
+</style>

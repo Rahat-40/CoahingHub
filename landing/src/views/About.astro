@@ -1,0 +1,57 @@
+---
+// About (06 §6.3): founder story placeholder + honest default, and the khata/card compare slider.
+import '../styles/home.css';
+import PageAttendance from '../components/register/PageAttendance.astro';
+import { useT, rich } from '../lib/i18n';
+import type { Lang } from '../lib/format';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<div class="page">
+  <div class="wrap">
+    <h1>{t('about.h1')}</h1>
+    <div class="prose">
+      <p class="lead" set:html={rich(t('about.story'))} />
+      <p data-reveal>{t('about.default')}</p>
+      <h2>{t('about.compareH')}</h2>
+      <p data-reveal>{t('about.compareHint')}</p>
+    </div>
+    <div class="cmp" id="cmp" style="--x:50%" aria-hidden="false">
+      <div class="cmp-card"><PageAttendance lang={lang} ids={false} only="card" /></div>
+      <div class="cmp-paper" aria-hidden="true" inert><PageAttendance lang={lang} ids={false} only="paper" /></div>
+      <div class="handle" id="cmpH" role="slider" tabindex="0" aria-label={t('about.slider')} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%"><span></span></div>
+    </div>
+  </div>
+</div>
+<style>
+  .cmp { position: relative; max-width: 440px; margin-top: 32px; touch-action: pan-y; user-select: none; }
+  .cmp :global(.layer) { position: relative; inset: auto; margin: 0; }
+  .cmp-paper { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .cmp :global([data-only="paper"] :is(.paper, .hw, .mk)) { display: block; }
+  .cmp :global([data-only="paper"] .row .hw) { display: block; }
+  .cmp :global([data-only="paper"] :is(.pr, .cardbg)) { visibility: hidden; }
+  .cmp :global([data-only="paper"] .row) { border-bottom-color: var(--rule-blue); }
+  .cmp :global([data-only="card"] :is(.paper, .hw, .mk)) { display: none; }
+  .cmp :global(.pr) { clip-path: none !important; }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 44px; margin-left: -22px; cursor: ew-resize; display: grid; place-items: center; }
+  .handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: var(--primary); }
+  .handle span { position: relative; width: 36px; height: 36px; border-radius: var(--r-pill); background: var(--primary); box-shadow: var(--sh-2); }
+  .handle:focus-visible { outline: none; }
+  .handle:focus-visible span { outline: 2px solid var(--primary); outline-offset: 3px; }
+</style>
+<script>
+  // Compare slider: drag or arrow keys (5% steps), clip-path wipe (no layout animation).
+  const cmp = document.getElementById('cmp')!, h = document.getElementById('cmpH')!;
+  const set = (v: number) => {
+    v = Math.max(0, Math.min(100, Math.round(v)));
+    cmp.style.setProperty('--x', v + '%'); h.setAttribute('aria-valuenow', String(v)); h.setAttribute('aria-valuetext', v + '%');
+  };
+  const fromX = (x: number) => { const r = cmp.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+  cmp.addEventListener('pointerdown', (e) => { cmp.setPointerCapture(e.pointerId); fromX(e.clientX); h.focus(); });
+  cmp.addEventListener('pointermove', (e) => { if (cmp.hasPointerCapture(e.pointerId)) fromX(e.clientX); });
+  h.addEventListener('keydown', (e) => {
+    const v = +h.getAttribute('aria-valuenow')!;
+    const n = ({ ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 } as Record<string, number>)[e.key];
+    if (n === undefined) return; e.preventDefault(); set(n);
+  });
+</script>

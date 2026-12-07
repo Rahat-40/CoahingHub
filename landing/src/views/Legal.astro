@@ -1,0 +1,15 @@
+---
+// Privacy and Terms (06 §6.5): structured placeholders, noindex until legally reviewed.
+import { useT, get, rich } from '../lib/i18n';
+import type { Lang } from '../lib/format';
+const { lang, kind } = Astro.props as { lang: Lang; kind: 'privacy' | 'terms' };
+const t = useT(lang);
+const sections: string[] = get(lang, `legal.${kind}.sections`);
+---
+<div class="page">
+  <div class="wrap prose">
+    <h1>{t(`legal.${kind}.h1`)}</h1>
+    <p class="lead">{t('legal.draft')}</p>
+    {sections.map((s) => <><h2>{s}</h2><p set:html={rich(t('legal.review'))} /></>)}
+  </div>
+</div>
