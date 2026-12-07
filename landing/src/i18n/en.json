@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "siteName": "CoachingHub",
+    "home": { "title": "CoachingHub: attendance, fees and results for coaching centers", "desc": "Attendance, fees and exam marks for your coaching center, at your center's own web address. Teachers take attendance on their phones; each student sees only their own result." },
+    "features": { "title": "What CoachingHub does, module by module", "desc": "Students, teachers, batches, attendance, fees and receipts, exams and results, notices, reports, roles and your center's own page." },
+    "pricing": { "title": "CoachingHub fees for coaching centers", "desc": "The monthly fee depends on how many active students your center has. Pay by bKash, Nagad or bank transfer." },
+    "about": { "title": "About CoachingHub", "desc": "Who makes CoachingHub and why it starts from the khata a coaching center already keeps." },
+    "contact": { "title": "Contact CoachingHub", "desc": "Email, phone and WhatsApp for questions about CoachingHub." },
+    "privacy": { "title": "Privacy policy, CoachingHub", "desc": "How CoachingHub handles your center's data." },
+    "terms": { "title": "Terms of service, CoachingHub", "desc": "The terms for using CoachingHub." },
+    "notFound": { "title": "Page not found, CoachingHub", "desc": "This page isn't in the khata." }
+  },
+  "nav": {
+    "home": "CoachingHub home",
+    "main": "Main",
+    "features": "Features",
+    "fees": "Fees",
+    "about": "About",
+    "contact": "Contact",
+    "find": "Find your workspace",
+    "open": "Open your workspace",
+    "openShort": "Open workspace",
+    "menu": "Menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "turn": "Reading in English",
+    "langBar": "বাংলায় দেখতে চান?",
+    "langBarLink": "বাংলা সংস্করণ",
+    "langBarClose": "Close"
+  },
+  "footer": {
+    "line": "Attendance, fees and results for coaching centers in Bangladesh.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "reach": "Reach us",
+    "rights": "CoachingHub"
+  },
+  "fees": {
+    "title": "CoachingHub fee chart",
+    "effective": "Effective from [DATE]",
+    "plan": "Plan",
+    "students": "Active students up to",
+    "staff": "Staff up to",
+    "monthly": "Monthly (BDT)",
+    "yearly": "Yearly (BDT)",
+    "starter": "Starter",
+    "growth": "Growth",
+    "institute": "Institute",
+    "foot": "Pay by bKash, Nagad or bank transfer. [VAT NOTE] [TRIAL OFFER]"
+  },
+  "home": {
+    "region": "A month at a coaching center",
+    "register": "Register preview",
+    "hero": {
+      "h1": "This time, the khata won't go missing.",
+      "sub": "Attendance, fees and exam marks live at your center's own web address. Teachers take attendance on their own phones, and each student sees only their own result.",
+      "cta": "Open your workspace",
+      "walk": "Walk through a month",
+      "micro": "[TRIAL OFFER]. Setup takes four steps.",
+      "langLink": "এই পাতা বাংলায় পড়ুন"
+    },
+    "leaf": { "month": "This month", "att": "Saturday, 4 PM", "fee": "The 10th", "exam": "Exam week", "result": "Result day", "addr": "New session", "roles": "Any day" },
+    "notes": { "last": "last Saturday", "this": "this Saturday", "att": "tap only the ones who are absent", "exam": "arrow keys work here" },
+    "s2": {
+      "h2": "Saturday, 4:00 PM. Class is starting.",
+      "body": "You used to call the roll and tick the khata. Now everyone starts as present, and the teacher taps only the students who didn't come. If the internet drops, the list waits on the phone and sends itself when the connection is back."
+    },
+    "s3": {
+      "h2": "The 10th of the month. Who hasn't paid yet?",
+      "body": "Open the due list. Whoever has owed longest is at the top, with the amount beside their name. When you take cash or bKash, record it here, print the receipt or send it as a message, and the list updates itself.",
+      "honest": "bKash, Nagad and Rocket payments are entered by your staff with the transaction ID. CoachingHub does not connect to those wallets yet.",
+      "listLabel": "Due list, sample",
+      "since": "{batch}, due since 10 {month}",
+      "months": { "oct": "October", "nov": "November", "dec": "December" },
+      "batches": { "ssc": "SSC Math, Batch A", "hsc": "HSC Physics" },
+      "sample": "Sample names and amounts",
+      "record": "Record payment",
+      "copy": "Copy reminder",
+      "paid": "Paid",
+      "amount": "Amount",
+      "method": "Method",
+      "methods": { "cash": "Cash", "bkash": "bKash", "nagad": "Nagad", "rocket": "Rocket" },
+      "save": "Save and print receipt",
+      "cancel": "Cancel",
+      "badAmount": "Enter an amount above zero.",
+      "copied": "Reminder copied. Paste it in WhatsApp or SMS.",
+      "copyBlocked": "Copying is blocked here. In the app it copies the reminder.",
+      "recorded": "Payment of {amt} from {name} recorded. The receipt is ready.",
+      "reminder": "Assalamu alaikum. {name}'s coaching fee of {amt} is still due. Please pay when you can. Sunrise Academic Care"
+    },
+    "s4": {
+      "h2": "Exam week. Marks get typed in once.",
+      "body": "Teachers type marks into a grid that works like a spreadsheet: arrow keys, Enter, even paste from Excel. If someone types 55 out of 50, it says so right away."
+    },
+    "s5": {
+      "h2": "Result day.",
+      "body": "Check whose marks are still missing, then publish. Each student opens only their own result on their phone, and you can print a report card for the guardian who wants it on paper."
+    },
+    "s6": {
+      "h2": "A new session, new admissions.",
+      "body": "Your center gets its own web page at its own address, with your logo, your courses and an admission inquiry form. Type your center's name below to see the address.",
+      "label": "Your center's name",
+      "value": "Sunrise Academic Care",
+      "note": "Preview only. We check whether the address is free when you sign up.",
+      "short": "Use at least 3 English letters or numbers.",
+      "reserved": "That address is reserved. Try {s}-academy.",
+      "cta": "Take this address",
+      "fallbackSlug": "your-center",
+      "fallbackName": "Your center"
+    },
+    "s7": {
+      "h2": "What each person sees after signing in",
+      "tabs": "Roles",
+      "ownerTab": "Owner",
+      "teacherTab": "Teacher",
+      "studentTab": "Student",
+      "owner": "Who is absent today, how much came in this month, and which dues need a look.",
+      "teacher": "Today's classes, each with a button to take attendance. In exam week, the marks grid.",
+      "student": "When the next class is, and their own attendance. Dues and results appear when there are any.",
+      "screenLang": "Screen language"
+    },
+    "s8": {
+      "h2": "Before you hand us your khata",
+      "greeting": "Dear center owner,",
+      "p1": "No other coaching center can see your center's records. Each center's data is kept separate, and we test that separation again whenever we change the software.",
+      "p2": "Teachers see only their own batches, and students see only their own information. When someone reverses a payment, corrects attendance or changes a result, the record keeps who did it, when and why.",
+      "p3": "You can download all of your data whenever you want. [DATA POLICY SENTENCE]",
+      "p4": "If you have a question, write to me directly at [EMAIL].",
+      "sig": "Signature placeholder",
+      "sign": "[FOUNDER NAME]<br>[ROLE], CoachingHub, [CITY]"
+    },
+    "s9": {
+      "h2": "Fee chart",
+      "intro": "The monthly fee depends on how many active students your center has.",
+      "more": "More about fees"
+    },
+    "s10": {
+      "h2": "Questions owners ask",
+      "items": [
+        { "q": "Do I need a website first?", "a": "No. Your center's address works from the day you sign up." },
+        { "q": "Can teachers use their own phones?", "a": "Yes, from the phone's browser. There is nothing to install." },
+        { "q": "What if the internet goes during attendance?", "a": "The list stays on the phone and is sent when the connection comes back." },
+        { "q": "Many of my students don't have email.", "a": "That's fine. Send them a join link on WhatsApp, and they sign in with a phone number or a username." },
+        { "q": "Can it take bKash or Nagad payments?", "a": "Your staff record those payments with the transaction ID. It doesn't connect to the wallets yet." },
+        { "q": "Can I bring my current student list?", "a": "Yes. Upload the Excel file, check the preview, and fix any row before anything is saved." },
+        { "q": "What does it cost?", "a": "[PRICING SUMMARY] The fee chart above has the details." }
+      ]
+    },
+    "s11": {
+      "h2": "Start with one batch.",
+      "body": "Add one batch tonight and take attendance in tomorrow's class. Bring the other batches when you have time.",
+      "cta": "Open your workspace",
+      "link": "Already using CoachingHub? Find your workspace."
+    }
+  },
+  "demo": {
+    "org": "Sunrise Academic Care",
+    "att": {
+      "hwHead": "SSC Math, Batch A, 4 pm",
+      "saved": "Saved",
+      "saving": "Saving…",
+      "title": "SSC Math, Batch A",
+      "meta": "Today at 4:00 PM, 30 students",
+      "P": "Present", "A": "Absent", "L": "Late", "E": "Excused",
+      "keys": { "P": "P", "A": "A", "L": "L", "E": "E" },
+      "group": "Attendance for {name}",
+      "sample": "Sample batch, first 6 of 30",
+      "reset": "Reset",
+      "submit": "Submit attendance",
+      "submitted": "This is a demo. Your own batches appear after setup."
+    },
+    "fee": {
+      "slipNo": "Money receipt No. 0042",
+      "hw": "Received from Rahim Uddin<br>SSC Math, Batch A<br>the sum of Taka 2,000/-<br>for the month of December<br>by bKash, TrxID 8JX4K2PQ",
+      "stamp": "PAID",
+      "date": "5 December 2026",
+      "no": "Receipt PAY-2026-00042",
+      "who": "Rahim Uddin, SSC Math, Batch A",
+      "paid": "Paid",
+      "method": "Method",
+      "methodVal": "{method}, entered by staff",
+      "trx": "Transaction ID",
+      "for": "For",
+      "forVal": "December fee",
+      "balance": "Balance left",
+      "note": "prints on any printer"
+    },
+    "exam": {
+      "title": "Half-yearly exam, Physics",
+      "meta": "HSC Batch B, marks entry",
+      "grid": "Marks entry, sample",
+      "student": "Student",
+      "cols": ["MCQ", "Written", "Practical"],
+      "short": ["MCQ /30", "Written /50", "Prac. /20"],
+      "total": "Total",
+      "cell": "{name}, {col} out of {max}",
+      "entered": "{n} of 15 entered",
+      "max": "Max is {max}"
+    },
+    "result": {
+      "hwTitle": "Half-yearly exam, Physics",
+      "hwRows": "Sadia Akter<br>MCQ 27 / 30<br>Written 41 / 50<br>Practical 16 / 20",
+      "hwTotal": "Total 84",
+      "title": "Half-yearly exam 2026, Physics",
+      "who": "Sadia Akter, HSC Batch B",
+      "score": "84 out of 100, passed",
+      "rows": [["MCQ", "27 out of 30"], ["Written", "41 out of 50"], ["Practical", "16 out of 20"]],
+      "published": "Published on 5 December. Only Sadia and her guardian can see it."
+    },
+    "phone": {
+      "desc": "SSC, HSC and admission preparation in Mirpur, Dhaka. Small batches and a test every Friday.",
+      "inquiry": "Admission inquiry",
+      "signin": "Sign in",
+      "courses": "Courses",
+      "c1": "SSC Science 2027",
+      "c1t": "Saturday, Monday and Wednesday at 4:00 PM",
+      "c2": "HSC Physics",
+      "c2t": "Sunday and Tuesday at 6:00 PM",
+      "owner": { "hi": "Good afternoon, Karim", "title": "Today at a glance", "absent": "Absent today", "absentV": "3 of 30", "came": "Came in this month", "dues": "Dues that need a look", "ex": "Example figures" },
+      "teacher": { "hi": "Saturday", "title": "Today's classes", "c1": "4:00 PM, SSC Math, Batch A", "c1m": "Room 2, 30 students", "c2": "6:00 PM, HSC Physics", "c2m": "Room 1, 24 students", "take": "Take attendance", "ex": "Example schedule" },
+      "student": { "hi": "Hello, Sadia", "title": "Next class", "when": "Today at 4:00 PM", "where": "SSC Math, Batch A, Room 2", "att": "Your attendance this month", "attV": "11 of 12", "exam": "Half-yearly exam, Physics", "ex": "Example data" }
+    }
+  },
+  "features": {
+    "h1": "Everything it does",
+    "intro": "The contents page of the khata. Open any row to see the screen it gives you.",
+    "show": "Show me",
+    "example": "Example",
+    "items": {
+      "students": { "name": "Students", "line": "One record per student with guardian phone, batches, fees and results, and an ID like STU-26-0001.", "screen": [["Sadia Akter", "STU-26-0014, HSC Batch B"], ["Guardian", "Father, 01XXX-XXXXXX"]] },
+      "teachers": { "name": "Teachers", "line": "Add teachers, give each one their batches, and they sign in with their own phone.", "screen": [["Karim Ahmed", "SSC Math, HSC Physics"], ["Batches", "3 this term"]] },
+      "batches": { "name": "Batches and routine", "line": "Each batch has its days, time, room and teacher, so the week's routine builds itself.", "screen": [["SSC Math, Batch A", "Sat, Mon, Wed at 4:00 PM"], ["Room", "Room 2, 30 students"]] },
+      "attendance": { "name": "Attendance", "line": "Everyone starts as present; the teacher taps only the absent ones, even when the internet drops.", "screen": [["Today, SSC Math, Batch A", "26 present, 3 absent, 1 late"], ["Tanvir Hasan", "Absent"]] },
+      "fees": { "name": "Fees and receipts", "line": "Monthly fees, the due list by oldest first, and a receipt for every payment you record.", "screen": [["Mehedi Hasan", "BDT 3,000 due since 10 October"], ["Receipt", "PAY-2026-00042, paid by bKash"]] },
+      "exams": { "name": "Exams and results", "line": "Marks entry that works like a spreadsheet, grades, and results each student sees alone.", "screen": [["Half-yearly exam, Physics", "13 of 15 marks entered"], ["Sadia Akter", "84 out of 100, A+"]] },
+      "notices": { "name": "Notices", "line": "Post a notice to one batch or the whole center; students see it when they sign in.", "screen": [["Friday test moved", "To Saturday at 10:00 AM"], ["Sent to", "SSC Math, Batch A"]] },
+      "reports": { "name": "Reports", "line": "Attendance and fee collection by month and by batch, ready to print or download.", "screen": [["November collection", "BDT 124,000"], ["Attendance", "SSC Math, Batch A, 91%"]] },
+      "roles": { "name": "Roles and permissions", "line": "Owner, manager, teacher and student each see only what their role needs.", "screen": [["Teacher", "Own batches and marks only"], ["Student", "Own attendance, dues and results"]] },
+      "address": { "name": "Your address and page", "line": "Your center's own web address and public page with your logo, courses and an admission form.", "screen": [["sunrise-academic-care.coachinghub.com", "Public page"], ["Admission inquiry", "2 new this week"]] }
+    },
+    "ctaLine": "Start with one batch and add the rest when you have time."
+  },
+  "pricing": {
+    "h1": "Fees",
+    "intro": "The monthly fee depends on how many active students your center has.",
+    "activeH": "What counts as an active student",
+    "active": "A student who is enrolled in at least one running batch this month. Students you mark as left or graduated do not count.",
+    "limitsH": "When you reach a limit",
+    "limits": "If your center grows past your plan's limit, you keep working as usual and we write to you about moving to the next plan. After [GRACE PERIOD], adding new students waits until the plan changes.",
+    "payH": "How to pay",
+    "pay": "For now, subscriptions are paid by hand: send the fee by bKash, Nagad or bank transfer and we confirm it in your workspace. Automatic payment comes later.",
+    "qH": "Billing questions",
+    "q": [
+      { "q": "Can I pay for a year at once?", "a": "Yes. The yearly column in the fee chart is the price for twelve months paid together." },
+      { "q": "Do I get a receipt for the subscription?", "a": "Yes. Every subscription payment we confirm gets a receipt in your workspace." }
+    ]
+  },
+  "about": {
+    "h1": "Why we built CoachingHub",
+    "story": "[FOUNDER STORY]",
+    "default": "Most coaching centers we know run on a khata for attendance, a carbon receipt book for fees and a handwritten marksheet at exam time. CoachingHub keeps those same jobs and puts them at your center's own web address, so a lost or rain-soaked khata no longer means a lost month.",
+    "compareH": "The same Saturday, on paper and on the phone",
+    "compareHint": "Drag the handle, or use the arrow keys, to compare the khata page with the attendance card.",
+    "slider": "Compare the khata page and the attendance card"
+  },
+  "contact": {
+    "h1": "Contact",
+    "intro": "Write or call. A person answers, usually within a working day.",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "whatsappLink": "Message us on WhatsApp",
+    "office": "Office",
+    "hours": "Hours"
+  },
+  "legal": {
+    "review": "[LEGAL REVIEW REQUIRED]",
+    "draft": "This page is a structure for the reviewed text. It is not yet the policy.",
+    "privacy": {
+      "h1": "Privacy policy",
+      "sections": ["What we collect", "How we use it", "Who can see your center's data", "How long we keep it", "Downloading and deleting your data", "Contact"]
+    },
+    "terms": {
+      "h1": "Terms of service",
+      "sections": ["Using CoachingHub", "Your account and workspace", "Fees and payment", "Your data", "Ending the service", "Contact"]
+    }
+  },
+  "notFound": {
+    "h1": "This page isn't in the khata.",
+    "body": "The link may be old, or the page may have moved. These pages are here:",
+    "home": "Home"
+  }
+}

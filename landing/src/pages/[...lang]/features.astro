@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import View from '../../views/Features.astro';
+export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'bn' } }];
+const lang = Astro.params.lang === 'bn' ? 'bn' : 'en';
+---
+<Base lang={lang} page="features" current="features"><View lang={lang} /></Base>

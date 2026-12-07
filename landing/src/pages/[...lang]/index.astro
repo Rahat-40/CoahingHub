@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'bn' } }];
+const lang = Astro.params.lang === 'bn' ? 'bn' : 'en';
+---
+<Base lang={lang} page="home"><Home lang={lang} /></Base>
